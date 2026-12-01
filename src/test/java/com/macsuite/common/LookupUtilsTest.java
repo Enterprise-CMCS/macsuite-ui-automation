@@ -1,6 +1,7 @@
 package com.macsuite.common;
 
 import com.macsuite.common.pages.SfPage;
+import com.macsuite.common.pages.SfNavigator;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
@@ -56,6 +57,7 @@ public class LookupUtilsTest {
                             };
                             document.querySelector('ul').appendChild(option);
                           }
+
                         }, 700);
                       });
                     </script>
@@ -66,6 +68,43 @@ public class LookupUtilsTest {
             Assert.assertEquals(page.locator("body").getAttribute("data-selected"), "Shital Deshmukh");
             Assert.assertEquals(page.locator("body").getAttribute("data-selected-index"), "0");
             Assert.assertNull(page.locator("body").getAttribute("data-action-clicked"));
+        }
+    }
+
+    @Test
+    public void waitsForTaskNameBeforeClickingVisibleSave() {
+        try (Playwright playwright = Playwright.create();
+                Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(true))) {
+            Page page = browser.newPage();
+            page.setContent("""
+                    <div class="forceSearchInputLookupDesktop">
+                      <label for="contact">Name</label>
+                      <input id="contact" role="combobox" aria-autocomplete="list"
+                             placeholder="Search Contacts...">
+                      <ul role="listbox" hidden>
+                        <li role="option" onclick="
+                          this.parentElement.hidden=true;
+                          setTimeout(() => {
+                            const selected=document.createElement('span');
+                            selected.textContent='Shital Deshmukh';
+                            document.querySelector('.forceSearchInputLookupDesktop').appendChild(selected);
+                          }, 300);">Shital Deshmukh</li>
+                      </ul>
+                    </div>
+                    <button onclick="document.body.dataset.savedName =
+                      document.querySelector('.forceSearchInputLookupDesktop span')?.textContent || 'missing'">Save</button>
+                    <button hidden>Save</button>
+                    <script>
+                      document.querySelector('input').addEventListener('input', event => {
+                        document.querySelector('ul').hidden=event.target.value !== 'Shital Deshmukh';
+                      });
+                    </script>
+                    """);
+
+            new SfPage(page) { }.fillField("Name", "Shital Deshmukh");
+            new SfNavigator(page).clickSaveButton();
+
+            Assert.assertEquals(page.locator("body").getAttribute("data-saved-name"), "Shital Deshmukh");
         }
     }
 
