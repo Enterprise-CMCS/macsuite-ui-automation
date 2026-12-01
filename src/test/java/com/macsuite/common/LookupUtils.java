@@ -237,13 +237,10 @@ public class LookupUtils {
         for (int i = 0; i < count; i++) {
             Locator option = options.nth(i);
             try {
-                if (!option.isVisible()) {
+                if (!isInlineSearchResultOption(option)) {
                     continue;
                 }
                 String text = normalize(option.textContent());
-                if (text.isBlank() || text.toLowerCase().contains("show more results")) {
-                    continue;
-                }
                 if (normalizedSearch.isBlank()) {
                     return option;
                 }
@@ -258,11 +255,7 @@ public class LookupUtils {
         for (int i = 0; i < count; i++) {
             Locator option = options.nth(i);
             try {
-                if (!option.isVisible()) {
-                    continue;
-                }
-                String text = normalize(option.textContent());
-                if (!text.isBlank() && !text.toLowerCase().contains("show more results")) {
+                if (isInlineSearchResultOption(option)) {
                     return option;
                 }
             } catch (Exception ignored) {
@@ -417,6 +410,10 @@ public class LookupUtils {
             return false;
         }
         try {
+            String value = normalize(option.getAttribute("data-value"));
+            if ("actionCreateNew".equalsIgnoreCase(value) || "actionAdvancedSearch".equalsIgnoreCase(value)) {
+                return false;
+            }
             return isLookupPersonCandidate(normalize(option.textContent()));
         } catch (Exception ignored) {
             return false;

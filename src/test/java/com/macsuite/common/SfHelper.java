@@ -54,6 +54,7 @@ public class SfHelper {
                 .first().click();
     }
 
+    /** Selects the first visible exact-name match and waits for its selected value, not input removal. */
     public void selectSearchableLookup(Locator context, String placeholder, String value) {
         String query = TemplateValueResolver.resolve(value);
         Locator byPlaceholder = page.getByPlaceholder(placeholder,
@@ -64,7 +65,8 @@ public class SfHelper {
                 .filter(new Locator.FilterOptions().setHas(byPlaceholder));
         if (!input.isVisible()) {
             Locator remove = lookup.getByRole(AriaRole.BUTTON,
-                    new Locator.GetByRoleOptions().setName(Pattern.compile("^Remove\\b", Pattern.CASE_INSENSITIVE)))
+                    new Locator.GetByRoleOptions().setName(
+                            Pattern.compile("^(?:Remove|To remove)\\b", Pattern.CASE_INSENSITIVE)))
                     .or(lookup.locator(".slds-pill__remove:visible"));
             remove.waitFor(new Locator.WaitForOptions().setTimeout(5000));
             highlightElement(remove, placeholder);
@@ -80,11 +82,15 @@ public class SfHelper {
         Locator option = listbox.getByRole(AriaRole.OPTION,
                 new Locator.GetByRoleOptions().setName(query).setExact(true))
                 .or(listbox.getByRole(AriaRole.OPTION).filter(new Locator.FilterOptions()
-                        .setHas(page.getByText(query, new Page.GetByTextOptions().setExact(true)))));
+                        .setHas(page.getByText(query, new Page.GetByTextOptions().setExact(true)))))
+                .and(page.locator(":visible")).first();
         option.waitFor(new Locator.WaitForOptions().setTimeout(10000));
         highlightElement(option, query);
         option.click();
-        input.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(5000));
+        listbox.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(5000));
+        lookup.getByText(query, new Locator.GetByTextOptions().setExact(true))
+                .and(page.locator(":visible")).first()
+                .waitFor(new Locator.WaitForOptions().setTimeout(5000));
     }
 
     public void selectLookup(Locator context, String label, String value) {
