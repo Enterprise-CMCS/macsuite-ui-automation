@@ -62,26 +62,11 @@ public class SfNavigator extends SfPage {
     }
 
     public void clickSaveButton() {
-        // Locator recordSaveButton = page.locator(
-        // "button[name='SaveEdit']:visible:not([disabled]):not([aria-disabled='true'])").last();
-        // if (clickIfVisible(recordSaveButton, 3000)) {
-        // return;
-        // }
-
-        // Locator saveButton = enabledSaveButton().last();
-        // saveButton.waitFor(new Locator.WaitForOptions()
-        // .setState(WaitForSelectorState.VISIBLE)
-        // .setTimeout(10000));
-        // saveButton.click();
-
-        try {
-            Locator SaveButton = page.locator("(//*[text()='Save'])[last()]");
-            if (SaveButton.isVisible()) {
-                SaveButton.click();
-            }
-        } catch (Exception ignored) {
-        }
-        page.waitForTimeout(2000);
+        Locator saveButton = enabledSaveButton().and(page.locator(":visible")).last();
+        saveButton.waitFor(new Locator.WaitForOptions()
+                .setState(WaitForSelectorState.VISIBLE)
+                .setTimeout(10000));
+        saveButton.click();
     }
 
     private boolean clickIfVisible(Locator button, int timeoutMs) {

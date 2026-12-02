@@ -140,10 +140,16 @@ public abstract class SfPage extends BasePage {
         } else if ("combobox".equals(role)) {
             // For combobox fields, check if it's a forced lookup field
             boolean isForcedLookup = isForcedLookupField(resolvedLabel);
+            String placeholder = field.getAttribute("placeholder");
 
             if (isForcedLookup) {
                 // Use LookupUtils for proper modal handling
                 new LookupUtils(page).fillLookupField(resolvedLabel, resolved, ctx);
+            } else if ("list".equals(field.getAttribute("aria-autocomplete"))
+                    && placeholder != null && !placeholder.isBlank()
+                    && Boolean.TRUE.equals(field.evaluate(
+                            "node => !!node.closest('.forceSearchInputLookupDesktop')"))) {
+                helper.selectSearchableLookup(ctx, placeholder, resolved);
             } else {
                 // Regular dropdown
                 new DropdownUtils(page).selectDropdown(resolvedLabel, resolved, ctx);
