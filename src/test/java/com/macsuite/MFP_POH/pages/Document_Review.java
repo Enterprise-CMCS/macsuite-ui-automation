@@ -65,7 +65,7 @@ public class Document_Review extends BasePage {
     public static final String DUE_DATE_INPUT = "xpath=//*[text()='Due Date']/following::input[1]";
     public static final String ADD_TASK_DOCUMENT_REPOSITORY_INPUT = "xpath=//input[@placeholder='https://']";
     public static final String DOCUMENT_VERSION_INPUT = "xpath=//*[text()='Document Version #']/following::input";
-    public static final String COMMENTS_TEXTAREA = "xpath=//*[text()='Comments']/following::textarea";
+    public static final String COMMENTS_TEXTAREA = "xpath=//*[text()='Reviewer Comments']/following::textarea";
     public static final String REVIEW_GUIDANCE_TEXTAREA = "xpath=//*[text()='Review Guidance']/following::textarea";
     public static final String ASSIGNED_USER_INPUT = "xpath=//*[text()='Assigned User']/following::input";
     public static final String ASSIGNED_USER_CLEAR_BUTTON = "xpath=//button[@title='Clear Assigned User Selection']";
@@ -95,7 +95,7 @@ public class Document_Review extends BasePage {
      public static final String DUE_DATE_INPUT_LAST_STRING = "xpath=(//*[text()='Due Date']/following::input[1])[last()]";
     public static final String ADD_TASK_DOCUMENT_REPOSITORY_INPUT_LAST_STRING = "xpath=(//input[@placeholder='https://'])[last()]";
      public static final String DOCUMENT_VERSION_INPUT_LAST_STRING = "xpath=(//*[text()='Document Version #']/following::input[1])[last()]";
-    public static final String COMMENTS_TEXTAREA_LAST_STRING = "xpath=(//*[text()='Comments']/following::textarea)[last()]";
+    public static final String COMMENTS_TEXTAREA_LAST_STRING = "xpath=(//*[text()='Reviewer Comments']/following::textarea)[last()]";
     public static final String REVIEW_GUIDANCE_TEXTAREA_LAST_STRING = "xpath=(//*[text()='Review Guidance']/following::textarea)[last()]";
     public static final String ASSIGNED_USER_INPUT_LAST_STRING = "xpath=(//*[text()='Assigned User']/following::input)[last()]";
     public static final String ASSIGNED_USER_CLEAR_BUTTON_LAST_STRING = "xpath=(//button[@title='Clear Assigned User Selection'])[last()]";
@@ -233,6 +233,8 @@ public class Document_Review extends BasePage {
         type(DUE_DATE_INPUT, fetchWeekdayDate("MMM d, yyyy", 0));
         type(ADD_TASK_DOCUMENT_REPOSITORY_INPUT, "https://example.com");
         type(DOCUMENT_VERSION_INPUT, "1.0");
+        screenshotPage(page, "Filled ADD Task form before comments");
+        waitFor(1);
         type(COMMENTS_TEXTAREA, "This is a comment.");
         type(REVIEW_GUIDANCE_TEXTAREA, "This is review guidance.");
         type(ASSIGNED_USER_INPUT, "Pankaj TA App Ghosh");

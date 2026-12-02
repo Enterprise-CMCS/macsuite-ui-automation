@@ -3,7 +3,7 @@ Feature: MFP POH Tracker
 
   @MFP_Home @MFP_FO 
   Scenario: verify home page navigation and basic details validation
-    Given I navigate to MAC Suite Application in "UAT" environment
+    Given I navigate to MAC Suite Application in "SEI" environment
     When I login as "MFP" user
     And I open "MFP POH" app
     Then the "MFP POH Document Review Dashboard" should be fully loaded
@@ -31,8 +31,12 @@ Feature: MFP POH Tracker
     When I navigated to Converted To Funding stage
     Then I verify the details of current stage Converted To Funding stage
 
-  @MFP_FO
+  @MFP_FO_Test
   Scenario: verify Funding Opportunity
+   Given I navigate to MAC Suite Application in "SEI" environment
+    When I login as "MFP" user
+    And I open "MFP POH" app
+    Then the "MFP POH Document Review Dashboard" should be fully loaded
     Given I navigate to Funding Opportunity page
     When I upload the funding memo document
     Then I verify the uploaded document details and validate the document content
@@ -41,10 +45,10 @@ Feature: MFP POH Tracker
     When I clear the Section checklist one by one and verify the Funding memo navigation back
     Then I verify the details in checklist tab after clearing the checklist details
 
-  @MFP_POH_Tracker @MFP_FO
+  @MFP_POH_Tracker 
   Scenario: verify the details in field history tracking tab
     Given I kill the previous browser session and launch new browser instance
-    Given I navigate to MAC Suite Application in "UAT" environment
+    Given I navigate to MAC Suite Application in "SEI" environment
     When I login as "MFP" user
     And I open "MFP POH" app
     # Given I navigate to Funding Opportunity page to verify the details of Field History Tracking
@@ -70,12 +74,12 @@ Feature: MFP POH Tracker
     Then I verify the history of changes for different fields in field history tracking tab after clearing the checklist details
     When I update cleared checklist details and verify the history of changes in field history tracking tab
     When I send the email template to the user
-    Then I validate the email template details in mailbox "UAT" and verify the email content
+    Then I validate the email template details in mailbox "SEI" and verify the email content
 
   @MFP_Document_Review
   Scenario: verify the Document Review functionality
     Given I kill the previous browser session and launch new browser instance
-    Given I navigate to MAC Suite Application in "UAT" environment
+    Given I navigate to MAC Suite Application in "SEI" environment
     When I login as "MFP" user
     Given I navigate to Account Creation page in "MFP POH" app
     When I navigte to already created account details page
@@ -93,7 +97,7 @@ Feature: MFP POH Tracker
   @MFP_Document_Review_Add_Task
   Scenario: verify the Document Review Add Task functionality
     Given I kill the previous browser session and launch new browser instance
-    Given I navigate to MAC Suite Application in "UAT" environment
+    Given I navigate to MAC Suite Application in "SEI" environment
     When I login as "MFP" user
     # And I open "MFP POH" app
     Given I navigate to Account Creation page in "MFP POH" app
