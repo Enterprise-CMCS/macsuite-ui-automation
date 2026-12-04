@@ -1,7 +1,7 @@
 @bct_dsg_cru_access_user
 Feature: BCT Contract Creation, Validation and Actions
 
-  @contract_creation_and_actions @field_history @regression
+  @contract_creation_and_actions @field_history @regression @no-retry
   Scenario: Create a contract, validate header, edit fields, open actions menu, add a note and verify field history
     Given I navigate to MAC Suite Application in "UAT" environment
     When I login as "BCT_DSG_CRU" user
@@ -47,7 +47,6 @@ Feature: BCT Contract Creation, Validation and Actions
     #TC_02: Verify Contract Details Page
     #=========================================
 
-
     And I should see the contract header shows:
       | Group           | DSG        |
       | Division Owner  | DBES       |
@@ -58,7 +57,6 @@ Feature: BCT Contract Creation, Validation and Actions
     #=====================================================================================================
     #TC_03: Make updates to the Fields under Contract Details page and verify Field History Tracking
     #=====================================================================================================
-
 
     When I edit the contract details
     And I update the "Information" section with:
@@ -150,7 +148,6 @@ Feature: BCT Contract Creation, Validation and Actions
     #===============================================
     #TC_05: Verify Create Contract Action Modal and fields
     #===============================================
-
 
     When I click on "Create Contract Action" button
     And I fill the "Create Contract Action" modal with:
