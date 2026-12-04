@@ -45,8 +45,8 @@ public class Funding_Opportunity_Page extends BasePage {
         waitFor(2);
         clickOn(CHECKLIST_TAB);
         waitFor(2);
-        // type(SEARCH_CHECKLIST_INPUT, CHECKLIST_RECORD_ID);
-        type(SEARCH_CHECKLIST_INPUT, "-BR-26-0156");
+        type(SEARCH_CHECKLIST_INPUT, CHECKLIST_RECORD_ID);
+        // type(SEARCH_CHECKLIST_INPUT, "-BR-26-0156");
         page.locator(SEARCH_CHECKLIST_INPUT).press("Enter");
         waitFor(5);
         clickOn(CHECKLIST_LINK);
@@ -62,8 +62,8 @@ public class Funding_Opportunity_Page extends BasePage {
         waitFor(2);
         clickOn(getText_Xpath("All"));
         waitFor(5);
-        // type(SEARCH_INPUT, FUNDING_NUMBER);
-        type(SEARCH_INPUT, "FO-26-0056");
+        type(SEARCH_INPUT, FUNDING_NUMBER);
+        // type(SEARCH_INPUT, "FO-26-0056");
         page.locator(SEARCH_INPUT).press("Enter");
         waitFor(3);
         clickOn(FUNDING_NAME);
