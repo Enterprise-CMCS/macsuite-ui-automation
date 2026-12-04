@@ -11,7 +11,6 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     ##### Use the below step to directly navigate to the Contract details page #####
     ####Then I click on the first record link in the "Record Number" column
 
-
     #============================================================================
     #TC_01: Verify Contracts Modal with Sections, Fields and record creation
     #============================================================================
@@ -60,7 +59,6 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     #=====================================================================================================
     #TC_03: Make updates to the Fields under Contract Details page and verify Field History Tracking
     #=====================================================================================================
-
 
     When I edit the contract details
     And I update the "Information" section with:
@@ -143,7 +141,6 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     # TC_04: Verify Notes section under Contracts tab.
     # ==================================================
 
-
     When I navigate to the "Notes" tab
     And I add a note with text "Add note test"
     Then I should see the note "Add note test" displayed
@@ -160,9 +157,10 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     Then I should see the "Create TEP Milestone Tasks" modal is displayed
     And I click on "Create Tasks" button
 
-    #======================================================
+    #==================================================================================
     #TC_06: Verify Create Optional Milestone Tasks functionality under Contracts page
     #======================================================
+
     When I click on "Create Optional Milestone Tasks" button
     Then I should see the "Create Optional Milestone Tasks" modal is displayed
     And I should see the following tasks in the "Create Optional Milestone Tasks" modal:
@@ -186,7 +184,7 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     And I click on "Create Tasks" button
     Then I navigate to the "Tasks" tab
     Then I click on "Create new..." button
-    #Then I should see field "Assigned To" with value "Pankaj UAT BCT DSG OSG cru Access User"
+    #### Then I should see field "Assigned To" with value "Pankaj UAT BCT DSG OSG cru Access User"
     And I fill the "Create Task" section with:
       | Subject  | Send Quote      |
       | Due Date | 11/30/2026      |
@@ -212,11 +210,9 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     And I should see the "Delete Task" modal is displayed
     And I click on "Delete" button
 
-
-    #===============================================
+    #======================================================
     #TC_07: Verify Create Contract Action Modal and fields
-    #===============================================
-
+    #======================================================
 
     When I click on "Create Contract Action" button
     And I fill the "Create Contract Action" modal with:
@@ -266,7 +262,6 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     #TC_09: Verify Notes section under Contract Action page
     #=======================================================
 
-
     When I navigate to the "Notes" tab
     And I add a note with text "Add note test"
     Then I should see the note "Add note test" displayed
@@ -299,7 +294,6 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     #TC_11: Verify "View Contract Actions" functionality CMCS Contracts tab
     #======================================================
 
-
     When I click on "View Contract Actions" button
     Then I verify "View CMCS Contracts" button is displayed
     And I click on "View CMCS Contracts" button
@@ -313,7 +307,6 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     #TC_12: Verify "Contract Option Years" tab under CMCS Contract page
     #===================================================================
 
-
     When I navigate to the "Contract Option Years" tab
     And I verify the "Total Contract Action Amounts" section is displayed
     Then I should see the summary value "Total Anticipated Amount" is displayed
@@ -326,7 +319,7 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
       | Fiscal Year            |
       | Anticipated Amount     |
       | Obligated Amount       |
-    # When I click View All
+    #### When I click View All
     Then I sum the "Anticipated Amount" column in the "Contract Cost Details" table
     And match it with the "Total Anticipated Amount" displayed
     Then I sum the "Obligated Amount" column in the "Contract Cost Details" table
@@ -335,7 +328,6 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     #===================================================================
     #TC_13: Verify Notes section under CMCS Contract page
     #===================================================================
-
 
     When I navigate to the "Notes" tab
     And I add a note with text "Add note test"
@@ -348,6 +340,7 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     #===================================================================
     #TC_14: Verify CMCS Contract Field History Tracking
     #===================================================================
+
     When I navigate to the "Field History Tracking" tab
     Then I should see field history for the following changes:
       | Created.              |
