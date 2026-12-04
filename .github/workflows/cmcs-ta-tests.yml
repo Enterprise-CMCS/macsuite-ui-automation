@@ -1,4 +1,4 @@
-name: CMCS TA Tests
+name: CMCS TA General Tests
 
 on:
   schedule:
