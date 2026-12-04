@@ -59,12 +59,24 @@ public class InquiryTrackerPage extends SfPage {
 
 		if (key.equals("Triager")) {
 			page.locator(editTriager).first().click();
+			waitFor(1);
+				try {
+				if(page.locator("[title='Clear Triager Selection']").isVisible()) {
+					clickOn("[title='Clear Triager Selection']");
+				}
+			} catch (Exception e) {}
 			type(TriagerInput, value);
 			waitFor(1);
 			clickOn(TriagerOption);
 			clickOn(saveButton);
 		} else if (key.equals("Triager (Additional)")) {
 			page.locator(editTriager).first().click();
+			waitFor(1);
+			try {
+				if(page.locator("Clear Triager (Additional) Selection").isVisible()) {
+					clickOn("Clear Triager (Additional) Selection");
+				}
+			} catch (Exception e) {}
 			type(triagerAddtional, value);
 			waitFor(1);
 			clickOn(triagerAdditionalOption);

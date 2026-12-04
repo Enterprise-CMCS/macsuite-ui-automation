@@ -41,7 +41,7 @@ Feature: MFP POH Tracker
     When I clear the Section checklist one by one and verify the Funding memo navigation back
     Then I verify the details in checklist tab after clearing the checklist details
 
-  @MFP_POH_Tracker @MFP_FO
+  @MFP_POH_Tracker 
   Scenario: verify the details in field history tracking tab
     Given I kill the previous browser session and launch new browser instance
     Given I navigate to MAC Suite Application in "UAT" environment
