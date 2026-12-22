@@ -60,7 +60,6 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     #TC_03: Make updates to the Fields under Contract Details page and verify Field History Tracking
     #=====================================================================================================
 
-
     When I edit the contract details
     And I update the "Information" section with:
       | Component            | Other                                     |
@@ -184,7 +183,7 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     And I click on "Create Tasks" button
     Then I navigate to the "Tasks" tab
     Then I click on "Create new..." button
-    #Then I should see field "Assigned To" with value "Pankaj UAT BCT DSG OSG cru Access User"
+    ##Then I should see field "Assigned To" with value "Pankaj UAT BCT DSG OSG cru Access User"
     And I fill the "Create Task" section with:
       | Subject  | Call            |
       | Due Date | 10/01/2026      |
@@ -260,7 +259,6 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     #TC_09: Verify Notes section under Contract Action page
     #=======================================================
 
-
     When I navigate to the "Notes" tab
     And I add a note with text "Add note test"
     Then I should see the note "Add note test" displayed
@@ -290,6 +288,7 @@ Feature: BCT Contracts, CMCS Contracts and Contract Action permissions for dsg+o
     #=================================
     #TC_12: Verify Contract Dashboard
     #==================================
+
     When I click on "Contract Dashboard" button
     And I verify "CMCS Contracts Dashboard" dashboard title is displayed
     Then I verify "View Contract Records" button is displayed

@@ -1,6 +1,7 @@
 @bct_dashboard_reports_listview_validations
 Feature: BCT Dashboard, Reports and List View Navigation
- # ============================================================
+
+  # ============================================================
   # TC_001: List view operations
   # ============================================================
 
@@ -19,6 +20,7 @@ Feature: BCT Dashboard, Reports and List View Navigation
     Then I should see the list view "Cloned List ${timestamp}" is active
     When I delete the current list view
     Then I should see "List view deleted." message
+
   # ============================================================
   # TC_002: Reports navigation
   # ============================================================
@@ -29,6 +31,7 @@ Feature: BCT Dashboard, Reports and List View Navigation
     And I click on "All Folders" tab
     When I open a random report
     Then I should see the report loaded with record count
+
   # ============================================================
   # TC_003: Dashboard navigation
   # ============================================================
@@ -37,7 +40,7 @@ Feature: BCT Dashboard, Reports and List View Navigation
   Scenario: Verify dashboard navigation
     When I click on "Dashboards" menu
     And I click on "All Folders" tab
-    # And I select a random dashboard
-    # Then I verify refresh time and admin details are displayed on the dashboard
+## And I select a random dashboard
+## Then I verify refresh time and admin details are displayed on the dashboard
 
- 
+

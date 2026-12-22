@@ -1,7 +1,7 @@
 @bct-osg-readonly-access-user
 Feature: BCT CMCS Contracts and View Contract Action permissions for OSG readonly access users
 
-  @bct @read-only @regression
+  @bct @read-only @regression @no-retry
   Scenario: Read-only BCT OSG users can open and review contracts and contract actions
     Given I navigate to MAC Suite Application in "UAT" environment
     When I login as "BCT_OSG_READ" user
@@ -39,6 +39,7 @@ Feature: BCT CMCS Contracts and View Contract Action permissions for OSG readonl
     # =====================================================================
     # TC_03: Verify Contract Option Years section under CMCS Contract page
     # =====================================================================
+
     When I navigate to the "Contract Option Years" tab
     And I verify the "Total Contract Action Amounts" section is displayed
     Then I should see the summary value "Total Anticipated Amount" is displayed
@@ -51,7 +52,7 @@ Feature: BCT CMCS Contracts and View Contract Action permissions for OSG readonl
       | Fiscal Year            |
       | Anticipated Amount     |
       | Obligated Amount       |
-    # When I click View All
+    ## When I click View All
     Then I sum the "Anticipated Amount" column in the "Contract Cost Details" table
     And match it with the "Total Anticipated Amount" displayed
     Then I sum the "Obligated Amount" column in the "Contract Cost Details" table
