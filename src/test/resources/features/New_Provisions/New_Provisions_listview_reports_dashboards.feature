@@ -2,12 +2,12 @@
 Feature: New Provisions Tracker Provisions Lifecycle
 
   # ============================================================
-  # TC_003: List view — create, delete, clone
+  # TC_001: List view — create, delete, clone
   # ============================================================
 
   @wftcl_impl_listview
   Scenario: Manage WFTCL Provisions list views
-    Given I navigate to MAC Suite Application in "UAT" environment
+    Given I navigate to MAC Suite Application in "QA" environment
     When I login as "WFTCL" user
     And I open "New Provisions Tracker" app
     When I navigate to WFTCL Provisions
@@ -21,7 +21,7 @@ Feature: New Provisions Tracker Provisions Lifecycle
     Then I should see "List view deleted." message
 
   # ============================================================
-  # TC_004: Reports navigation
+  # TC_002: Reports navigation
   # ============================================================
 
   @wftcl_impl_reports
@@ -32,13 +32,13 @@ Feature: New Provisions Tracker Provisions Lifecycle
     Then I should see the report loaded with record count
 
   # ============================================================
-  # TC_005: Dashboard navigation
+  # TC_003: Dashboard navigation
   # ============================================================
 
   @wftcl_impl_dashboards
   Scenario: Verify dashboards navigation
    Given I kill the previous browser session and launch new browser instance
-    Given I navigate to MAC Suite Application in "UAT" environment
+    Given I navigate to MAC Suite Application in "QA" environment
     When I login as "WFTCL" user
     And I open "New Provisions Tracker" app
     When I click on "Dashboards" menu
@@ -49,7 +49,7 @@ Feature: New Provisions Tracker Provisions Lifecycle
   @WFTCL_Provisions_All  @WFTCL_Provisions
   Scenario: Verify WFTCL Provisions All view validation
     Given I kill the previous browser session and launch new browser instance
-    Given I navigate to MAC Suite Application in "UAT" environment
+    Given I navigate to MAC Suite Application in "QA" environment
     When I login as "WFTCL" user
     And I open "New Provisions Tracker" app
     When I click on "Provisions" menu
@@ -64,8 +64,12 @@ Feature: New Provisions Tracker Provisions Lifecycle
     When I select a random record from the list view
     Then I can navigate to the random record
 
-  @wftcl_Provision_DBES_All  @WFTCL_Provisions
+  @wftcl_Provision_DBES_All_Test  @WFTCL_Provisions
   Scenario: Verify WFTCL Provision - DBES All view validation
+   Given I kill the previous browser session and launch new browser instance
+    Given I navigate to MAC Suite Application in "QA" environment
+    When I login as "WFTCL" user
+    And I open "New Provisions Tracker" app
     When I click on "Provisions - DBES" menu
     Then I should see the "All" list view
     Then I can validate the "All" table columns

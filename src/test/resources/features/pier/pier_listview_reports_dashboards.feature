@@ -49,6 +49,10 @@ Feature: PIER List View, Dashboard, and Reports Navigation
 
   @pier_Issues_listview
   Scenario: Add a new PIER list view and clone an event
+   Given I kill the previous browser session and launch new browser instance
+    Given I navigate to MAC Suite Application in "UAT" environment
+    When I login as "PIER" user
+    And I open "PIER Tracker" app
     When I click on "PIER Issues" menu
     Then I should see the "All Issues" list view
     Then I can validate the "All Issues" table columns
@@ -73,6 +77,10 @@ Feature: PIER List View, Dashboard, and Reports Navigation
 
   @pier_reports
   Scenario: Verify reports navigation
+   Given I kill the previous browser session and launch new browser instance
+    Given I navigate to MAC Suite Application in "UAT" environment
+    When I login as "PIER" user
+    And I open "PIER Tracker" app
     When I click on "Reports" menu
     And I click on "All Folders" tab
     When I open a random report
