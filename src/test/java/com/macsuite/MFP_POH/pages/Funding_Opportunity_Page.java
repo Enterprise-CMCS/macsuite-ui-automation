@@ -30,7 +30,7 @@ public class Funding_Opportunity_Page extends BasePage {
     private static final String RELATED_RECORDS = "xpath=//a[text()='Related Records']";
     private static String FUNDING_NUMBER = "xpath=//th[@data-label='Funding Number']//a";
     private static final String CHECKLIST_TAB = "xpath=(//*[text()='Checklists'])[1]";
-    private static final String SEARCH_CHECKLIST_INPUT = "xpath=//input[@placeholder='Search this list...']";
+    private static final String SEARCH_CHECKLIST_INPUT = "xpath=(//input[@placeholder='Search this list...'])[last()]";
     private static final String CHECKLIST_LINK = "xpath=(//*[@data-label='Budget Review Name']//a)[1]";
     private static final String STATUS = "xpath=(//label[text()='Status']/../div//div/lightning-formatted-text)[last()]";
     private static final String STAGE_NAME = "xpath=(//p[@class='stepLabel slds-path__stage-name'])[last()]";
@@ -45,8 +45,10 @@ public class Funding_Opportunity_Page extends BasePage {
         waitFor(2);
         clickOn(CHECKLIST_TAB);
         waitFor(2);
+        clickOn(SEARCH_CHECKLIST_INPUT);
+        waitFor(2);
         type(SEARCH_CHECKLIST_INPUT, CHECKLIST_RECORD_ID);
-        // type(SEARCH_CHECKLIST_INPUT, "-BR-26-0156");
+        // type(SEARCH_CHECKLIST_INPUT, "TN-BR-26-0462");
         page.locator(SEARCH_CHECKLIST_INPUT).press("Enter");
         waitFor(5);
         clickOn(CHECKLIST_LINK);
@@ -61,9 +63,9 @@ public class Funding_Opportunity_Page extends BasePage {
         clickOn(getText_Xpath("Recently Viewed"));
         waitFor(2);
         clickOn(getText_Xpath("All"));
-        waitFor(5);
+        waitFor(30);
         type(SEARCH_INPUT, FUNDING_NUMBER);
-        // type(SEARCH_INPUT, "FO-26-0056");
+        // type(SEARCH_INPUT, "TN-FO-26-0249");
         page.locator(SEARCH_INPUT).press("Enter");
         waitFor(3);
         clickOn(FUNDING_NAME);
@@ -250,11 +252,13 @@ public class Funding_Opportunity_Page extends BasePage {
     }
 
     public void fill_Section_Checklist_Data() {
-       
+        scrollToBottom();
+        waitFor(5);
+        clickOn(FUNDING_MEMO_EDIT_BUTTON);
         waitFor(5);
         type(checkList_Xpath("Funding Memo Requested", "1"), "Funding Memo Requested Test");
         type(checkList_Xpath("Funding Memo Requested", "2"), fetchWeekdayDate("MMM d, yyyy", 0));
-        // clickOn("(//*[text()='Confirm Clear Dates']/../..)[last()]");
+        clickOn(CONFIRM_CLEAR_DATES);
         clickOn(getButtonText_Xpath("Save"));
         waitFor(2);
         readAndVerifyText(STATUS, "Funding Memo Requested");

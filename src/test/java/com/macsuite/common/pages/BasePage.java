@@ -13,6 +13,7 @@ import org.testng.Assert;
 
 import com.macsuite.common.FormUtils;
 import com.macsuite.common.StepBase;
+import com.macsuite.config.TestConfig;
 import com.microsoft.playwright.FrameLocator;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -299,17 +300,16 @@ public abstract class BasePage extends StepBase {
 
     /**
      * Alternate click function: waits for locator to be visible, enabled, and
-     * clickable, then clicks with a small delay before and after. Highlights the
-     * element before clicking.
+     * clickable, then clicks. Highlights the element before clicking and restores
+     * its original style afterwards.
      */
     public void clickOn(String selector) {
         try {
             Locator locator = page.locator(selector).first();
             locator.waitFor();
             highlightElement(selector);
-            page.waitForTimeout(200); // Small delay before click
             locator.click();
-            page.waitForTimeout(200); // Small delay after click
+            unHighlightElement(selector);
             logger.info("[Alternate] Clicked element: {}", selector);
         } catch (Exception e) {
             logger.error("[Alternate] Failed to click element: {} - {}", selector, e.getMessage());
@@ -539,39 +539,49 @@ public abstract class BasePage extends StepBase {
 
     /**
      * Highlights the element specified by the selector using a red outline.
-     * Supports both XPath (if selector starts with 'xpath=') and CSS selectors.
+     * Uses Playwright selector resolution for CSS and explicit or implicit XPath.
      */
     private void highlightElement(String selector) {
+        if (!TestConfig.isHighlightEnabled()) {
+            return;
+        }
         try {
-            if (selector != null && selector.startsWith("xpath=")) {
-                String xpath = selector.substring(6);
-                page.evaluate(
-                        "xpath => { const el = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; if (el) { el.style.outline = '3px solid red'; el.style.transition = 'outline 0.2s'; } }",
-                        xpath);
-            } else {
-                page.evaluate(
-                        "selector => { const el = document.querySelector(selector); if (el) { el.style.outline = '3px solid red'; el.style.transition = 'outline 0.2s'; } }",
-                        selector);
-            }
+            page.locator(selector).first().evaluate("""
+                    el => {
+                        if (!el.__macsuiteHighlightStyle) {
+                            el.__macsuiteHighlightStyle = {
+                                outline: el.style.outline,
+                                transition: el.style.transition
+                            };
+                        }
+                        el.style.outline = '3px solid red';
+                        el.style.transition = 'outline 0.2s';
+                    }
+                    """);
         } catch (Exception e) {
             logger.warn("Failed to highlight element: {} - {}", selector, e.getMessage());
         }
     }
 
     private void unHighlightElement(String selector) {
+        if (!TestConfig.isHighlightEnabled()) {
+            return;
+        }
         try {
-            if (selector != null && selector.startsWith("xpath=")) {
-                String xpath = selector.substring(6);
-                page.evaluate(
-                        "xpath => { const el = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; if (el) { el.style.outline = '3px solid red'; el.style.transition = 'outline 0.2s'; } }",
-                        xpath);
-            } else {
-                page.evaluate(
-                        "selector => { const el = document.querySelector(selector); if (el) { el.style.outline = ''; el.style.transition = 'outline 0.2s'; } }",
-                        selector);
-            }
+            page.locator(selector).first().evaluateAll("""
+                    elements => {
+                        const el = elements[0];
+                        if (!el) return;
+                        const original = el.__macsuiteHighlightStyle;
+                        if (original) {
+                            el.style.outline = original.outline;
+                            el.style.transition = original.transition;
+                            delete el.__macsuiteHighlightStyle;
+                        }
+                    }
+                    """);
         } catch (Exception e) {
-            logger.warn("Failed to highlight element: {} - {}", selector, e.getMessage());
+            logger.warn("Failed to restore element highlight: {} - {}", selector, e.getMessage());
         }
     }
 

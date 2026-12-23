@@ -31,8 +31,12 @@ Feature: MFP POH Tracker
     When I navigated to Converted To Funding stage
     Then I verify the details of current stage Converted To Funding stage
 
-  @MFP_FO
+  @MFP_FO_Test
   Scenario: verify Funding Opportunity
+    # Given I navigate to MAC Suite Application in "UAT" environment
+    # When I login as "MFP" user
+    # And I open "MFP POH" app
+
     Given I navigate to Funding Opportunity page
     When I upload the funding memo document
     Then I verify the uploaded document details and validate the document content
