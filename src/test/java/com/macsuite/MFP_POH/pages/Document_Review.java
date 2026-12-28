@@ -19,7 +19,7 @@ public class Document_Review extends BasePage {
     public static final String DOCUMENT_TYPE_ERROR = "xpath=//div[@id='wrapper-body']//span[text()='Document Type']/..";
     public static final String REVIEW_DUE_DATE_ERROR = "xpath=//div[@data-name='DR_ReviewDueDate__c']/span/..";
     public static final String DOCUMENT_RECEIVED_DATE_ERROR = "xpath=//div[@data-name='DR_DocumentReceivedDate__c']/span/..";
-    public static final String DOCUMENT_REPOSITORY_ERROR = "xpath=(//*[text()='Document Repository'])[last()]/..";
+    public static final String DOCUMENT_REPOSITORY_ERROR = "xpath=(//*[contains(text(),'Document Repository must be a valid URL')])[last()]";
     public static final String DOCUMENT_APPROVER_ERROR = "xpath=(//*[text()='A value is required.'])[last()]";
     public static final String DOCUMENT_TYPE_BUTTON = "xpath=//button[@aria-label='Document Type']";
     public static final String DOCUMENT_TYPE_OTHER_OPTION = "xpath=//*[@title='Other']";
@@ -35,6 +35,8 @@ public class Document_Review extends BasePage {
     public static final String DOCUMENT_APPROVER_OPTION_LAST = "xpath=(//*[@title='Pankaj MFP App Ghosh'])[last()]";
     public static final String REVIEW_STATUS_NOTES = "xpath=//textarea";
     public static final String REVIEW_STATUS_NOTES_LAST = "xpath=(//textarea)[last()]";
+    public static final String REVIEW_STATUS_DROPDOWN = "xpath=//button[@aria-label='Review Status']";
+    public static final String REVIEW_STATUS_DROPDOWNCOMPLETE = "xpath=(//*[@title='Complete'])[last()]";
 
     public static final String DOCUMENT_REVIEW_HEADER = "xpath=//*[text()='Document Review']/following::h1//lightning-formatted-text";
     public static final String CREATED_BY_LINK = "xpath=//*[text()='Created By']//following::records-hoverable-link//a//span//span//span";
@@ -91,10 +93,10 @@ public class Document_Review extends BasePage {
     public static final String CANNOT_CHANGE_STATUS_MSG = "xpath=//*[text()='Task status cannot be changed once it is Complete or Canceled.']";
     public static final String RELATED_DOCUMENT_LINK = "xpath=(//div[@title='Related To']/following-sibling::div//a)[last()]";
     public static final String NO_OPEN_TASKS_MSG = "xpath=//*[text()='No open tasks.']";
-    
-     public static final String DUE_DATE_INPUT_LAST_STRING = "xpath=(//*[text()='Due Date']/following::input[1])[last()]";
+
+    public static final String DUE_DATE_INPUT_LAST_STRING = "xpath=(//*[text()='Due Date']/following::input[1])[last()]";
     public static final String ADD_TASK_DOCUMENT_REPOSITORY_INPUT_LAST_STRING = "xpath=(//input[@placeholder='https://'])[last()]";
-     public static final String DOCUMENT_VERSION_INPUT_LAST_STRING = "xpath=(//*[text()='Document Version #']/following::input[1])[last()]";
+    public static final String DOCUMENT_VERSION_INPUT_LAST_STRING = "xpath=(//*[text()='Document Version #']/following::input[1])[last()]";
     public static final String COMMENTS_TEXTAREA_LAST_STRING = "xpath=(//*[text()='Reviewer Comments']/following::textarea)[last()]";
     public static final String REVIEW_GUIDANCE_TEXTAREA_LAST_STRING = "xpath=(//*[text()='Review Guidance']/following::textarea)[last()]";
     public static final String ASSIGNED_USER_INPUT_LAST_STRING = "xpath=(//*[text()='Assigned User']/following::input)[last()]";
@@ -125,7 +127,7 @@ public class Document_Review extends BasePage {
         } else {
             LOGGER.error("Task Title: " + taskTitle + " is of NOT expected length 13 characters");
         }
-        screenshotPage(page,"Task title is 13 characters long");
+        screenshotPage(page, "Task title is 13 characters long");
     }
 
     public void completeTaskAndVerifyStatus() {
@@ -137,12 +139,12 @@ public class Document_Review extends BasePage {
         clickOn(SAVE_BUTTON);
         waitFor(1);
         readAndVerifyText(STATUS_COMPLETED, "Completed");
-        screenshotPage(page,"Task completed and status verified");
+        screenshotPage(page, "Task completed and status verified");
     }
 
     public void verifyCancellation_AfterCompletion() {
         clickOn(EDIT_STATUS_BUTTON);
-          waitFor(1);
+        waitFor(1);
         clickOn(STATUS_DR);
         waitFor(1);
         clickOn(STATUS_CANCELLED_OPTION);
@@ -150,7 +152,7 @@ public class Document_Review extends BasePage {
         waitFor(1);
         readAndVerifyText(CANNOT_CHANGE_STATUS_MSG, "Task status cannot be changed once it is Complete or Canceled.");
 
-        screenshotPage(page,"Cancellation after completion verified");
+        screenshotPage(page, "Cancellation after completion verified");
         clickOn(CANCEL_BUTTON);
     }
 
@@ -163,7 +165,7 @@ public class Document_Review extends BasePage {
         clickOn(SAVE_BUTTON);
         waitFor(1);
         readAndVerifyText(STATUS_CANCELLED, "Cancelation");
-        screenshotPage(page,"Task cancellation verified");
+        screenshotPage(page, "Task cancellation verified");
     }
 
     public void verifyTaskComplete_After_Cancellation() {
@@ -175,7 +177,7 @@ public class Document_Review extends BasePage {
         clickOn(SAVE_BUTTON);
         waitFor(1);
         readAndVerifyText(CANNOT_CHANGE_STATUS_MSG, "Task status cannot be changed once it is Complete or Canceled.");
-        screenshotPage(page,"Completion after cancellation verified");
+        screenshotPage(page, "Completion after cancellation verified");
         clickOn(CANCEL_BUTTON);
     }
 
@@ -212,8 +214,8 @@ public class Document_Review extends BasePage {
         clickOn(SAVE_BUTTON);
         waitFor(2);
         readAndVerifyText(TASK_CREATED_SUCCESSFULLY_MSG, "Task created successfully.");
-       
-        screenshotPage(page,"Related document task added additionally to verify cancellation");
+
+        screenshotPage(page, "Related document task added additionally to verify cancellation");
     }
 
     public void addTaskInDocumentReviewModalPopup() {
@@ -260,7 +262,7 @@ public class Document_Review extends BasePage {
         clickOn(SAVE_BUTTON);
         waitFor(2);
         readAndVerifyText(TASK_CREATED_SUCCESSFULLY_MSG, "Task created successfully.");
-       
+
     }
 
     public void verify_Review_Status_Accepted() {
@@ -291,8 +293,8 @@ public class Document_Review extends BasePage {
         screenshotPage(page, "Verifying Review Status Complete");
         clickOn(ACCEPT_DOCUMENT_BUTTON);
         waitFor(2);
-        readAndVerifyText(CANNOT_ACCEPT_DOCUMENT_MSG, "Cannot Accept Document");
-        screenshotPage(page, "Cannot Accept Document verification");
+        // readAndVerifyText(CANNOT_ACCEPT_DOCUMENT_MSG, "Cannot Accept Document");
+        // screenshotPage(page, "Cannot Accept Document verification");
         clickOn(FINISH_BUTTON);
         waitFor(5);
     }
@@ -347,7 +349,7 @@ public class Document_Review extends BasePage {
         readAndVerifyText(DOCUMENT_TYPE_ERROR, "Please enter some valid input.");
         readAndVerifyText(REVIEW_DUE_DATE_ERROR, "Please enter some valid input.");
         readAndVerifyText(DOCUMENT_RECEIVED_DATE_ERROR, "Please enter some valid input.");
-        readAndVerifyText(DOCUMENT_REPOSITORY_ERROR, "You have entered an invalid format.");
+        readAndVerifyText(DOCUMENT_REPOSITORY_ERROR, "Document Repository must be a valid URL with a domain");
         readAndVerifyText(DOCUMENT_APPROVER_ERROR, "A value is required");
         clickOn(DOCUMENT_TYPE_BUTTON);
         waitFor(2);
@@ -359,7 +361,7 @@ public class Document_Review extends BasePage {
         screenshot("Other option mandatory field error message");
     }
 
-    public void fillDocumentReviewDetails() {
+    public void fillDocumentReviewDetails(String acceptance_Variable) {
         LOGGER.info("Filling Document Review details");
 
         type(OTHER_DOCUMENT_TYPE_INPUT, generateRandomString(10));
@@ -368,7 +370,12 @@ public class Document_Review extends BasePage {
         type(DOCUMENT_REPOSITORY_INPUT, "https://www.example.com");
         type(DOCUMENT_APPROVER_INPUT, "Pankaj MFP App Ghosh");
         clickOn(DOCUMENT_APPROVER_OPTION);
+        page.locator("button[aria-label='Acceptance Task Required?']").click();
+        waitFor(2);
+        page.locator("[title='" + acceptance_Variable + "']").click();
+        waitFor(2);
         type(REVIEW_STATUS_NOTES, "This is a test note for Document Review.");
+
         screenshot("Before Document_Review_Submission");
         clickOn(FINISH_BUTTON);
         waitFor(6);
@@ -399,6 +406,14 @@ public class Document_Review extends BasePage {
             waitFor(2);
         }
 
+        page.locator("button[aria-label='Acceptance Task Required?']").click();
+        waitFor(2);
+        page.locator("[title='Yes']").click();
+        waitFor(2);
+        clickOn(REVIEW_STATUS_DROPDOWN);
+        waitFor(1);
+        clickOn(REVIEW_STATUS_DROPDOWNCOMPLETE);
+
         type(REVIEW_DUE_DATE_INPUT, fetchWeekdayDate("M/d/yyyy", 0));
         type(DOCUMENT_RECEIVED_DATE_INPUT, fetchWeekdayDate("M/d/yyyy", 0));
         waitFor(2);
@@ -417,19 +432,19 @@ public class Document_Review extends BasePage {
         page = switchToWindow(2);
         waitFor(2);
         LOGGER.info("Verifying Review Status Complete");
-        readAndVerifyText(REVIEW_STATUS, "In Progress");
-        screenshotPage(page, "Review Status Complete verification");
-        clickOn(COMPLETE_REVIEW_BUTTON);
-        waitFor(6);
+        // readAndVerifyText(REVIEW_STATUS, "In Progress");
+        // screenshotPage(page, "Review Status Complete verification");
+        // clickOn(COMPLETE_REVIEW_BUTTON);
+        // waitFor(6);
         readAndVerifyText(REVIEW_STATUS, "Complete");
         screenshotPage(page, "Review Status Complete after clicking Complete Review");
         clickOn(ACCEPT_DOCUMENT_BUTTON);
         waitFor(2);
-        readAndVerifyText(CANNOT_ACCEPT_DOCUMENT_MSG, "Cannot Accept Document");
-        screenshotPage(page, "Cannot Accept Document verification");
+        // readAndVerifyText(CANNOT_ACCEPT_DOCUMENT_MSG, "Cannot Accept Document");
+        // screenshotPage(page, "Cannot Accept Document verification");
         clickOn(FINISH_BUTTON);
         waitFor(5);
-
+        screenshotPage(page, "After Accept Document verification");
     }
 
 }

@@ -350,9 +350,14 @@ public class MFP_POH_Steps extends StepBase {
         getDocumentReviewPage().verifyDocumentReviewMandatoryFields();
     }
 
-    @Then("I submit document review form and verify success message")
+    @Then("I submit document review form with acceptance and verify success message")
     public void I_submit_document_review_form_and_verify_success_message() {
-        getDocumentReviewPage().fillDocumentReviewDetails();
+        getDocumentReviewPage().fillDocumentReviewDetails("Yes");
+    }
+
+    @Then("I submit document review form with No acceptance and verify success message")
+    public void I_submit_document_review_form_with_No_acceptance_and_verify_success_message() {
+        getDocumentReviewPage().fillDocumentReviewDetails("No");
     }
 
     @Then("I verify the Document Review header details")

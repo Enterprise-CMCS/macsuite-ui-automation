@@ -5,8 +5,12 @@ import java.nio.file.Paths;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.macsuite.common.SfHelper;
 import com.macsuite.common.pages.BasePage;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 /**
  * Page Object for MFP POH Funding Opportunity management.
@@ -15,6 +19,7 @@ import com.microsoft.playwright.Page;
  */
 public class Funding_Opportunity_Page extends BasePage {
     private static final Logger LOGGER = LoggerFactory.getLogger(Funding_Opportunity_Page.class);
+    private final SfHelper helper;
 
     // MFP POH Funding Opportunity-specific locators (renamed to follow constant
     // naming
@@ -25,12 +30,12 @@ public class Funding_Opportunity_Page extends BasePage {
     private static final String STAGE_DESCRIPTION = "xpath=//*[@class='slds-text-longform slds-path__guidance-content']/div";
     private static final String FUNDING_MEMO_REVIEW = "xpath=(//*[text()='Funding Memo Review'])[last()]";
     private static final String FUNDING_MEMO_EDIT_BUTTON = "xpath=//button[@title='Edit, Funding Memo Requested']";
-    private static final String CONFIRM_CLEAR_DATES = "xpath=(//input[@name='Confirm_Clear_Dates__c']/../label/span[1])[last()]";
+    private static final String CONFIRM_CLEAR_DATES = "xpath=//*[@data-name='Confirm_Clear_Dates__c']//input/..//span[1]";
     private static final String CANNOT_ADD_FILE = "xpath=//*[contains(text(), 'add 1 file to Funding Opportunity.')]";
     private static final String RELATED_RECORDS = "xpath=//a[text()='Related Records']";
-    private static String FUNDING_NUMBER = "xpath=//th[@data-label='Funding Number']//a";
+    private static final String FUNDING_NUMBER_LINK = "xpath=//th[@data-label='Funding Number']//a";
     private static final String CHECKLIST_TAB = "xpath=(//*[text()='Checklists'])[1]";
-    private static final String SEARCH_CHECKLIST_INPUT = "xpath=//input[@placeholder='Search this list...']";
+    private static final String SEARCH_CHECKLIST_INPUT = "xpath=(//input[@placeholder='Search this list...'])[last()]";
     private static final String CHECKLIST_LINK = "xpath=(//*[@data-label='Budget Review Name']//a)[1]";
     private static final String STATUS = "xpath=(//label[text()='Status']/../div//div/lightning-formatted-text)[last()]";
     private static final String STAGE_NAME = "xpath=(//p[@class='stepLabel slds-path__stage-name'])[last()]";
@@ -39,31 +44,37 @@ public class Funding_Opportunity_Page extends BasePage {
 
     public Funding_Opportunity_Page(Page page) {
         super(page);
+        helper = new SfHelper(page);
     }
 
     public void navigateToFundingOpportunityPage() {
         waitFor(2);
         clickOn(CHECKLIST_TAB);
         waitFor(2);
+        clickOn(SEARCH_CHECKLIST_INPUT);
+        waitFor(2);
         type(SEARCH_CHECKLIST_INPUT, CHECKLIST_RECORD_ID);
-        // type(SEARCH_CHECKLIST_INPUT, "-BR-26-0156");
+        // type(SEARCH_CHECKLIST_INPUT, "TN-BR-26-0462");
         page.locator(SEARCH_CHECKLIST_INPUT).press("Enter");
         waitFor(5);
         clickOn(CHECKLIST_LINK);
         waitFor(2);
         clickOn(RELATED_RECORDS);
         waitFor(2);
-        FUNDING_NUMBER = getText(FUNDING_NUMBER);
-        LOGGER.info("Captured Funding Number: " + FUNDING_NUMBER);
+        String fundingNumber = getText(FUNDING_NUMBER_LINK);
+        if (fundingNumber == null || fundingNumber.isBlank()) {
+            throw new IllegalStateException("No Funding Number was found in the checklist's Related Records.");
+        }
+        LOGGER.info("Captured Funding Number: " + fundingNumber);
         LOGGER.info("Navigating to Funding Opportunity page");
         clickOn(getText_Xpath("Funding Opportunities"));
         waitFor(2);
         clickOn(getText_Xpath("Recently Viewed"));
         waitFor(2);
         clickOn(getText_Xpath("All"));
-        waitFor(5);
-        type(SEARCH_INPUT, FUNDING_NUMBER);
-        // type(SEARCH_INPUT, "FO-26-0056");
+        waitFor(30);
+        type(SEARCH_INPUT, fundingNumber);
+        // type(SEARCH_INPUT, "TN-FO-26-0249");
         page.locator(SEARCH_INPUT).press("Enter");
         waitFor(3);
         clickOn(FUNDING_NAME);
@@ -242,19 +253,23 @@ public class Funding_Opportunity_Page extends BasePage {
         screenshot("Checklist Skip Error Message verification");
     }
 
+    /**
+     * Opens inline editing only when the checklist is not already editable.
+     */
     public void editChecklist() {
-        waitFor(5);
-        clickOn(FUNDING_MEMO_EDIT_BUTTON);
-        waitFor(2);
+        Locator confirmationControl = page.locator(CONFIRM_CLEAR_DATES).first();
+        if (!confirmationControl.isVisible()) {
+            clickOn(FUNDING_MEMO_EDIT_BUTTON);
+        }
+        confirmationControl.waitFor(new Locator.WaitForOptions().setTimeout(10000));
         scrollToBottom();
     }
 
     public void fill_Section_Checklist_Data() {
-       
-        waitFor(5);
+        editChecklist();
         type(checkList_Xpath("Funding Memo Requested", "1"), "Funding Memo Requested Test");
         type(checkList_Xpath("Funding Memo Requested", "2"), fetchWeekdayDate("MMM d, yyyy", 0));
-        // clickOn("(//*[text()='Confirm Clear Dates']/../..)[last()]");
+        setConfirmClearDates(true);
         clickOn(getButtonText_Xpath("Save"));
         waitFor(2);
         readAndVerifyText(STATUS, "Funding Memo Requested");
@@ -405,6 +420,10 @@ public class Funding_Opportunity_Page extends BasePage {
 
     }
 
+    /**
+     * Saves without confirmation to verify the warning, then confirms date clearing.
+     * Previous checklist updates may have left the confirmation checkbox checked.
+     */
     public void updateDateFields_VErify_Clearence_Checklist_Warning_Alert(String condtion) {
         if (condtion.equalsIgnoreCase("Yes")) {
             screenshot("Before navigating to Funding Opportunity page");
@@ -413,23 +432,33 @@ public class Funding_Opportunity_Page extends BasePage {
             screenshot("After navigated to Funding Opportunity page");
         }
 
-        clickOn(FUNDING_MEMO_EDIT_BUTTON);
-        scrollToBottom();
-        // type(checkList_Xpath("Funding Certification Issued", "1"), "");
+        editChecklist();
+        setConfirmClearDates(false);
         type(checkList_Xpath("Funding Certification Issued", "2"), fetchWeekdayDate("MMM d, yyyy", 10));
         clickOn(getButtonText_Xpath("Save"));
-        waitFor(2);
-        readAndVerifyText(getText_Xpath(
-                "Changing this date will clear dates from all subsequent checklist items. If you want to continue click checkbox to Confirm Clear Dates."),
-                "Changing this date will clear dates from all subsequent checklist items. If you want to continue click checkbox to Confirm Clear Dates.");
-        scrollToBottom();
-        scrollToBottom();
-        waitFor(2);
-        clickOn(CONFIRM_CLEAR_DATES);
+        page.locator(getText_Xpath(
+                "Changing this date will clear dates from all subsequent checklist items. If you want to continue click checkbox to Confirm Clear Dates."))
+                .first().waitFor(new Locator.WaitForOptions().setTimeout(10000));
+        setConfirmClearDates(true);
         clickOn(getButtonText_Xpath("Save"));
-        waitFor(5);
-        readAndVerifyText(EMPTY_DATE_FIELD, "");
+        helper.waitForToast("success", "Record updated successfully");
+        assertThat(page.locator(EMPTY_DATE_FIELD).first()).hasText("");
         screenshot("Checklist Clear Dates Warning Alert verification");
+    }
+
+    private void setConfirmClearDates(boolean checked) {
+        Locator control = page.locator(CONFIRM_CLEAR_DATES).first();
+        Locator checkbox = page.locator("xpath=//*[@data-name='Confirm_Clear_Dates__c']//input").first();
+        control.waitFor(new Locator.WaitForOptions().setTimeout(10000));
+        control.scrollIntoViewIfNeeded();
+        if (checkbox.isChecked() != checked) {
+            clickOn(CONFIRM_CLEAR_DATES);
+        }
+        if (checked) {
+            assertThat(checkbox).isChecked();
+        } else {
+            assertThat(checkbox).not().isChecked();
+        }
     }
 
     public void verifyFunding_Memo_Navigation_Back_After_Clearing_Checklist() {
