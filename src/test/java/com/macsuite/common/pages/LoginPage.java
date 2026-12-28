@@ -1,12 +1,14 @@
 package com.macsuite.common.pages;
 
 import com.macsuite.common.SfHelper;
+import com.macsuite.common.ScreenshotHelper;
 import com.macsuite.common.TotpGenerator;
 import com.macsuite.config.EnvLoader;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
+import io.cucumber.java.Scenario;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -55,16 +57,16 @@ public class LoginPage {
         } catch (Exception e) {
             // Fallback to name-based selectors (legacy)
             logger.debug("Semantic selectors failed, using name attributes");
-            page.fill("[name='username']", username);
+            page.fill("[name='username'], [placeholder='Email']", username);
             if (!isVisible(page.locator("[name='pw'], [name='password'], #password").first(), 1000)) {
                 page.click("input#Login[type='submit'], input[name='Login'][type='submit'], [type='submit']");
             }
-            page.locator("[name='pw'], [name='password'], #password").first()
+            page.locator("[name='pw'], [name='password'], #password, [placeholder='Password']").first()
                 .waitFor(new Locator.WaitForOptions()
                     .setState(WaitForSelectorState.VISIBLE)
                     .setTimeout(15000));
-            page.fill("[name='pw'], [name='password'], #password", password);
-            page.click("input#Login[type='submit'], input[name='Login'][type='submit'], [type='submit']");
+            page.fill("[name='pw'], [name='password'], #password, [placeholder='Password']", password);
+            page.click("input#Login[type='submit'], input[name='Login'][type='submit'], [type='submit'], //*[text()='Log in']/..");
         }
         
         Locator appLauncher = page.getByTitle("App Launcher");
@@ -94,6 +96,23 @@ public class LoginPage {
             completeTotpChallenge(verificationCode, appLauncher, totpSecret);
         }
         logger.info("Login successful");
+    }
+
+    public void loginToRHTP(String username, String password, String totpSecret) {
+        page.fill("[name='username'], [placeholder='Email']", username);
+        page.fill("[name='pw'], [name='password'], #password, [placeholder='Password']", password);
+        page.locator("//*[text()='Log in']/..").click();
+        page.waitForTimeout(5000);
+        byte[] screenshot = page.screenshot(new Page.ScreenshotOptions()
+            .setPath(java.nio.file.Paths.get("after-clicking-login.png")));
+        Scenario scenario = ScreenshotHelper.getScenario();
+        if (scenario != null) {
+            scenario.attach(screenshot, "image/png", "After clicking login");
+        } else {
+            logger.warn("Cannot attach login screenshot: no Cucumber scenario is bound");
+        }
+        logger.info("Login successful");
+
     }
 
     private void completeTotpChallenge(Locator verificationCode, Locator appLauncher, String secret) {

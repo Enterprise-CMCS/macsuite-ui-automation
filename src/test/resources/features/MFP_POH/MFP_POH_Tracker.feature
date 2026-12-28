@@ -31,7 +31,7 @@ Feature: MFP POH Tracker
     When I navigated to Converted To Funding stage
     Then I verify the details of current stage Converted To Funding stage
 
-  @MFP_FO_Test
+  @MFP_FO
   Scenario: verify Funding Opportunity
     # Given I navigate to MAC Suite Application in "UAT" environment
     # When I login as "MFP" user
@@ -84,10 +84,10 @@ Feature: MFP POH Tracker
     Given I navigate to Account Creation page in "MFP POH" app
     When I navigte to already created account details page
     Then I open document review modal popup and verify mandatory fields
-    Then I submit document review form and verify success message
+    Then I submit document review form with No acceptance and verify success message
     Then I verify the Document Review header details
     Then I verify the Chatter functionality in document review modal popup
-    Then I verify Review Status Accepted in document review
+   ######### Then I verify Review Status Accepted in document review
     Then I verify Review Status Complete in document review
     Then I navigate to child Account
     Then I create another document review in child account
@@ -103,7 +103,7 @@ Feature: MFP POH Tracker
     Given I navigate to Account Creation page in "MFP POH" app
     When I navigte to already created account details page
     Then I open document review modal popup and verify mandatory fields
-    Then I submit document review form and verify success message
+    Then I submit document review form with acceptance and verify success message
     Then I verify the Document Review header details
     Then I add a task in document review modal popup and verify the task details
     When I navigate to the task then I verify the task details

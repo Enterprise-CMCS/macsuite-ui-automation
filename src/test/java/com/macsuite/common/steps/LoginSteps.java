@@ -112,4 +112,11 @@ public class LoginSteps extends StepBase {
         logger.info("Successfully logged in as {} user", userRole);
         screenshot("Logged In: " + userRole);
     }
+
+    @When("I login to RHTP application as {string} user")
+    public void loginToRHTPApplicationAsRHTPUser(String userRole) {
+        CredentialProvider.Credentials credentials = CredentialProvider.getCredentials(userRole, getCurrentEnvironment());
+        LoginPage loginPage = new LoginPage(page());
+        loginPage.loginToRHTP(credentials.getUsername(), credentials.getPassword(), credentials.getTotpSecret());
+    }
 }

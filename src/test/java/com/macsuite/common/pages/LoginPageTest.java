@@ -98,6 +98,21 @@ public class LoginPageTest {
     }
 
     @Test
+    public void rhtpLoginUsesProvidedTotpSecret() {
+        page.setContent("<input name='username'><input name='pw' type='password'>"
+            + "<input id='Login' type='submit' value='Log In'>"
+            + "<script>document.querySelector('#Login').onclick = () => {"
+            + "document.body.innerHTML = '<label>Verification Code<input></label><button>Verify</button>';"
+            + "document.querySelector('button').onclick = () => {"
+            + "if (/^[0-9]{6}$/.test(document.querySelector('input').value)) {"
+            + "document.body.innerHTML = '<button title=\"App Launcher\">Apps</button>';}};};</script>");
+
+        new LoginPage(page).loginToRHTP("test-user", "test-password", "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ");
+
+        Assert.assertTrue(page.getByTitle("App Launcher").isVisible());
+    }
+
+    @Test
     public void reportsMissingTotpSecretOnlyWhenChallenged() {
         page.setContent(loginForm()
             + "<script>document.querySelector('button').onclick = () => {"

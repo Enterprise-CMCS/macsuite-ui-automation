@@ -835,6 +835,17 @@ public abstract class BasePage extends StepBase {
         }
     }
 
+    public String getTabMenu_Xpath(String elementText) {
+        try {
+            String xpath = "xpath=//a[text()=" + toXPathLiteral(elementText) + "]";
+
+            return xpath;
+        } catch (Exception e) {
+
+            return null;
+        }
+    } 
+
     public String getText(String selector) {
         try {
             String text = page.locator(selector).textContent().trim();
