@@ -17,6 +17,7 @@ import com.macsuite.config.TestConfig;
 import com.microsoft.playwright.FrameLocator;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.SelectOption;
 
 /**
@@ -314,6 +315,30 @@ public abstract class BasePage extends StepBase {
         } catch (Exception e) {
             logger.error("[Alternate] Failed to click element: {} - {}", selector, e.getMessage());
             throw new RuntimeException("[Alternate] Could not click element: " + selector, e);
+        }
+    }
+
+    public void clickButton( String name) {
+        try {
+            Locator locator = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(name)).first();
+            locator.waitFor();
+            locator.click();
+            logger.info("Clicked element by role: {} with name: {}", "button", name);
+        } catch (Exception e) {
+            logger.error("Failed to click element by role: {} with name: {} - {}", "button", name, e.getMessage());
+            throw new RuntimeException("Could not click element by role: " + "button" + " with name: " + name, e);
+        }
+    }
+
+     public void clickLink( String name) {
+        try {
+            Locator locator = page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(name)).first();
+            locator.waitFor();
+            locator.click();
+            logger.info("Clicked element by role: {} with name: {}", "link", name);
+        } catch (Exception e) {
+            logger.error("Failed to click element by role: {} with name: {} - {}", "link", name, e.getMessage());
+            throw new RuntimeException("Could not click element by role: " + "link" + " with name: " + name, e);
         }
     }
 
